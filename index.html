@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#241513">
+<title>Soma Reads</title>
+<style>
+:root{--wine:#3a1718;--wine2:#572323;--gold:#c7a46b;--cream:#f1e7d4;--ink:#2a1b18;--paper:#efe4d1}
+*{box-sizing:border-box}
+body{margin:0;background:#211716;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+button{font:inherit;cursor:pointer}
+#landing{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:0;background:#241513}
+.storefront-wrap{position:relative;width:min(100%,760px);height:100svh;max-height:1100px;overflow:hidden;background:#301817}
+.storefront-wrap img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.86) saturate(.82)}
+.enter{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);border:1px solid #d5b77e;background:rgba(38,18,17,.88);color:#f5e6c9;padding:15px 29px;letter-spacing:.13em;text-transform:uppercase;font-size:12px;box-shadow:0 6px 25px #0008;transition:.25s}
+.enter:hover{background:#5b2926;transform:translateX(-50%) translateY(-2px)}
+#shop{display:none;min-height:100svh;background:radial-gradient(ellipse at top,#503027 0,#241917 55%,#171110 100%);padding:30px 18px 60px}
+.shop-inner{max-width:1100px;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #a98555;padding-bottom:15px;margin-bottom:26px}
+.brand{font-size:clamp(25px,5vw,42px);letter-spacing:.11em;color:#e5c99a}
+.sub{font-size:10px;letter-spacing:.3em;color:#c5a77d;margin-top:6px}
+.welcome{text-align:center;margin:24px auto 35px}
+.welcome h1{font-size:clamp(27px,5vw,43px);font-weight:normal;margin:0 0 12px;color:#f4e8d5}
+.welcome p{color:#d5c1a6;font-size:16px;margin:0}
+.shelf{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:20px 16px 30px;background:linear-gradient(#553526,#38241e 70%,#211612);border:1px solid #78553a;box-shadow:0 15px 30px #0007}
+.shelf:after{content:"";position:absolute;bottom:0;left:0;right:0;height:13px;background:linear-gradient(#7a5234,#392318);box-shadow:0 8px 10px #0008}
+.book{border:0;background:transparent;color:inherit;padding:0;text-align:left;transition:transform .25s;min-width:0}
+.book:hover{transform:translateY(-8px) rotate(-1deg)}
+.book img{width:100%;aspect-ratio:3/4.15;object-fit:cover;display:block;box-shadow:5px 8px 12px #100a08a8;border:1px solid #8a7052}
+.book-title{display:block;text-align:center;color:#f1dfc1;font-size:14px;line-height:1.35;margin:12px 2px 0}
+.hint{text-align:center;color:#c5a98b;font-size:12px;letter-spacing:.12em;margin:22px 0}
+.note{text-align:center;color:#d9c4a4;font-style:italic;margin-top:35px;font-size:15px}
+#reader{display:none;position:fixed;inset:0;background:#130e0dEE;z-index:5;align-items:center;justify-content:center;padding:18px}
+.reader-card{position:relative;width:min(720px,100%);max-height:92svh;overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 22px 70px #000b;border:1px solid #b89a6d}
+.reader-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#dfcfb4;border-bottom:1px solid #bca27b}
+.reader-head span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#71533a}
+.close{border:0;background:transparent;color:#4b3025;font-size:26px;line-height:1}
+.reader-body{padding:clamp(22px,5vw,46px);min-height:310px}
+.reader-body h2{font-size:clamp(24px,4vw,34px);font-weight:normal;line-height:1.15;margin:0 0 22px;color:#4b2824}
+.reader-body p{font-size:clamp(16px,2.4vw,19px);line-height:1.75;white-space:pre-line;margin:0;color:#3a2922}
+.reader-footer{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#dfcfb4;border-top:1px solid #bca27b}
+.reader-footer button{border:1px solid #8f6e4b;background:#4b2824;color:#f6e8d0;padding:10px 18px}
+.reader-footer button:disabled{opacity:.35;cursor:default}
+#pageCount{font-size:12px;color:#6b503b}
+.back{border:1px solid #b08b5b;color:#e8d5b6;background:transparent;padding:9px 14px;font-size:12px;letter-spacing:.1em}
+@media(max-width:650px){#shop{padding:22px 12px 45px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;padding:16px 12px 28px}.book-title{font-size:13px}.welcome{margin:20px auto 25px}}
+@media(min-width:651px){.book img{max-height:340px;object-fit:cover}}
+</style>
+</head>
+<body>
+<section id="landing">
+  <div class="storefront-wrap">
+    <img src="assets/storefront.png" alt="Soma Reads vintage bookstore storefront">
+    <button class="enter" id="enterBtn">Come on in</button>
+  </div>
+</section>
+
+<section id="shop">
+ <div class="shop-inner">
+  <div class="topline">
+   <div><div class="brand">SOMA READS</div><div class="sub">A LITTLE BOOKSHOP MADE FOR YOU</div></div>
+   <button class="back" id="outsideBtn">THE STREET</button>
+  </div>
+  <div class="welcome">
+   <h1>omggg hiii babyyy come on in 🤭</h1>
+   <p>read whatever book you want</p>
+  </div>
+  <div class="shelf" id="shelf"></div>
+  <div class="hint">✦ PICK A BOOK TO OPEN IT ✦</div>
+  <div class="note">take your time, gullu ♡</div>
+ </div>
+</section>
+
+<div id="reader">
+ <div class="reader-card">
+  <div class="reader-head"><span>SOMA READS · A LITTLE NOTE FOR YOU</span><button class="close" id="closeReader" aria-label="Close">×</button></div>
+  <div class="reader-body"><h2 id="pageTitle"></h2><p id="pageText"></p></div>
+  <div class="reader-footer"><button id="prevPage">← Previous</button><span id="pageCount"></span><button id="nextPage">Next →</button></div>
+ </div>
+</div>
+
+<script>
+const books = [
+ {title:"A Collection of Things That Make No Sense to Anyone But Me", image:"assets/book1.jpg", pages:[
+  {title:"A little thing I've noticed",text:"Baby, I've learned the little ways you deal with your hurt. The way you suppress things, hide them, avoid talking about them and carry on even when you've had the hardest days. The things your parents don't understand, your family doesn't recognise and a stranger could probably never notice. But I've started recognising them, Somu. And I want to keep learning, keep understanding and keep getting better at being there for every version of you, for as long as I get to."}
+ ]},
+ {title:"The Beautiful Complexity of You", image:"assets/book2.jpg", pages:[
+  {title:"All your sides",text:"Somu, I wish you could realise how beautiful all your sides are without being so hard on yourself or on any of them. Your dreams are big. They may not seem clear right now but you have the talent, the hard work, the beauty and the potential to achieve anything you want in life. You're the girl who gets excited over the little things and honestly that's one of the best things about you. Sometimes you struggle with your own feelings too but you still find your way through them. And I'm trying to become better for you every single day baby. Please don't ever feel like you have to hide any of your sides. They make you who you are. They're all you and I want to understand every little bit of you."}
+ ]},
+ {title:"The Evidence of Us", image:"assets/book3.jpg", pages:[
+  {title:"Our evidence",text:"And baby I always when I'm sitting alone I always think about our evidence like you remember our diary our Polaroids our bracelets our photos so many photos books the things you've given me the Polaroids I've brought with me the drawings we have made together that craft the scrapbook that you gave me on my birthday it's all gonna be our evidence and we're gonna build thousands of evidence more so that we can show that to our children and we could laugh at them sweetly ❤️"}
+ ]},
+ {title:"You in the Next 10 Years", image:"assets/book4.png", pages:[
+  {title:"Note this down",text:"Baby let me tell you this crystal clear and you should better note this down otherwise don't come at me after ten years like oh my God Sammy each thing that you said was right 😭\n\nOkay first in the next ten years you're gonna be an amazing artist who's published so many beautiful poems and written so many beautiful books and become a bestseller in the world with millions of people reading your work. And you would be the best version of yourself mentally physically and emotionally. We will always be open to the changes that we have to go through together and we will overcome them and become better versions of ourselves together. And of course we're gonna get married 🤭❤️"}
+ ]}
+];
+
+const shelf=document.getElementById("shelf");
+books.forEach((book,i)=>{
+ const b=document.createElement("button"); b.className="book";
+ b.innerHTML=`<img src="${book.image}" alt="${book.title}"><span class="book-title">${book.title}</span>`;
+ b.addEventListener("click",()=>openBook(i));
+ shelf.appendChild(b);
+});
+const landing=document.getElementById("landing"),shop=document.getElementById("shop"),reader=document.getElementById("reader");
+let activeBook=0,activePage=0;
+function enter(){landing.style.display="none";shop.style.display="block";window.scrollTo(0,0)}
+document.getElementById("enterBtn").addEventListener("click",enter);
+document.getElementById("outsideBtn").addEventListener("click",()=>{shop.style.display="none";landing.style.display="flex";window.scrollTo(0,0)});
+function openBook(i){activeBook=i;activePage=0;renderPage();reader.style.display="flex"}
+function renderPage(){
+ const p=books[activeBook].pages[activePage];
+ document.getElementById("pageTitle").textContent=p.title;
+ document.getElementById("pageText").textContent=p.text;
+ document.getElementById("pageCount").textContent=`${activePage+1} / ${books[activeBook].pages.length}`;
+ document.getElementById("prevPage").disabled=activePage===0;
+ document.getElementById("nextPage").disabled=activePage===books[activeBook].pages.length-1;
+}
+document.getElementById("closeReader").addEventListener("click",()=>reader.style.display="none");
+reader.addEventListener("click",e=>{if(e.target===reader)reader.style.display="none"});
+document.getElementById("prevPage").addEventListener("click",()=>{if(activePage>0){activePage--;renderPage()}});
+document.getElementById("nextPage").addEventListener("click",()=>{if(activePage<books[activeBook].pages.length-1){activePage++;renderPage()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")reader.style.display="none"});
+</script>
+</body>
+</html>
